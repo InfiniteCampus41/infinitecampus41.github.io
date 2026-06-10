@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <script>
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("/sw.js");
+            }
+        </script> 
+    </head>
+    <body>
+        <script>
+            (async function () {
+                if (sessionStorage.getItem("swReloaded")) return;
+                await navigator.serviceWorker.ready;
+                const status = document.createElement("div");
+                document.body.appendChild(status);
+                let seconds = 5;
+                const interval = setInterval(() => {
+                    status.textContent = `Service Worker Ready. Launching In ${seconds}...`;
+                    if (seconds-- <= 0) {
+                        clearInterval(interval);
+                        sessionStorage.setItem("swReloaded", "true");
+                        location.reload();
+                    }
+                }, 1000);
+            })();
+        </script>
+    </body>
+</html>
