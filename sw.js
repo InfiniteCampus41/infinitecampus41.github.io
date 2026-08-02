@@ -16,8 +16,9 @@ self.addEventListener("fetch", event => {
             return;
         }
     }
+    const normalizedPathname = url.pathname.replace(/\/{2,}/g, "/");
     event.respondWith(
-        fetch(`${WORKER_URL}${url.pathname}${url.search}`, {
+        fetch(`${WORKER_URL.replace(/\/$/, "")}${normalizedPathname}${url.search}`, {
             method: event.request.method,
             headers: event.request.headers
         }).catch(() => fetch(event.request))
